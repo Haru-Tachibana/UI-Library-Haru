@@ -1,0 +1,466 @@
+{
+  "Buttons": [
+    {
+      "id": 1,
+      "name": "Primary Button",
+      "description": "A primary button with solid background and hover effects",
+      "preview": "button-primary",
+      "languages": {
+        "React/JSX": "const PrimaryButton = ({ children, onClick }) => {\n  return (\n    <button \n      className=\"btn btn-primary\"\n      onClick={onClick}\n    >\n      {children}\n    </button>\n  );\n};",
+        "TypeScript": "interface PrimaryButtonProps {\n  children: React.ReactNode;\n  onClick?: () => void;\n}\n\nconst PrimaryButton: React.FC<PrimaryButtonProps> = ({ children, onClick }) => {\n  return (\n    <button \n      className=\"btn btn-primary\"\n      onClick={onClick}\n    >\n      {children}\n    </button>\n  );\n};",
+        "Vue.js": "<template>\n  <button \n    class=\"btn btn-primary\"\n    @click=\"onClick\"\n  >\n    <slot></slot>\n  </button>\n</template>\n\n<script>\nexport default {\n  props: ['onClick']\n}\n</script>",
+        "HTML/CSS": "<button class=\"btn btn-primary\" onclick=\"handleClick()\">\n  Click Me\n</button>\n\n<style>\n.btn {\n  padding: 12px 24px;\n  border: none;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.btn-primary {\n  background: #e0afa0ff;\n  color: #463f3aff;\n}\n</style>"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Secondary Button",
+      "description": "A secondary button with outlined style",
+      "language": "React/JSX",
+      "preview": "button-secondary",
+      "sourceCode": "const SecondaryButton = ({ children, onClick }) => {\n  return (\n    <button \n      className=\"btn btn-secondary\"\n      onClick={onClick}\n    >\n      {children}\n    </button>\n  );\n};"
+    },
+    {
+      "id": 3,
+      "name": "Icon Button",
+      "description": "A button with an icon and text",
+      "language": "React/JSX",
+      "preview": "button-icon",
+      "sourceCode": "const IconButton = ({ icon, children, onClick }) => {\n  return (\n    <button className=\"btn btn-icon\" onClick={onClick}>\n      <span className=\"icon\">{icon}</span>\n      {children}\n    </button>\n  );\n};"
+    },
+    {
+      "id": 4,
+      "name": "Loading Button",
+      "description": "A button with loading state indicator",
+      "language": "React/JSX",
+      "preview": "button-loading",
+      "sourceCode": "const LoadingButton = ({ children, loading, onClick }) => {\n  return (\n    <button className=\"btn btn-loading\" onClick={onClick} disabled={loading}>\n      {loading ? (\n        <>\n          <span className=\"spinner\"></span>\n          Loading...\n        </>\n      ) : (\n        children\n      )}\n    </button>\n  );\n};"
+    },
+    {
+      "id": 5,
+      "name": "Button Group",
+      "description": "Multiple buttons grouped together",
+      "language": "React/JSX",
+      "preview": "button-group",
+      "sourceCode": "const ButtonGroup = ({ buttons }) => {\n  return (\n    <div className=\"button-group\">\n      {buttons.map((btn, index) => (\n        <button key={index} className=\"btn\" onClick={btn.onClick}>\n          {btn.label}\n        </button>\n      ))}\n    </div>\n  );\n};"
+    }
+  ],
+  "Cards": [
+    {
+      "id": 6,
+      "name": "Basic Card",
+      "description": "A simple card component for displaying content",
+      "language": "React/JSX",
+      "preview": "card",
+      "sourceCode": "const Card = ({ title, children, image }) => {\n  return (\n    <div className=\"card\">\n      {image && <img src={image} alt={title} />}\n      <div className=\"card-content\">\n        <h3>{title}</h3>\n        {children}\n      </div>\n    </div>\n  );\n};"
+    },
+    {
+      "id": 7,
+      "name": "Card with Image",
+      "description": "A card component with header image",
+      "language": "React/JSX",
+      "preview": "card-image",
+      "sourceCode": "const ImageCard = ({ title, image, children }) => {\n  return (\n    <div className=\"card card-image\">\n      <div className=\"card-header\">\n        <img src={image} alt={title} />\n      </div>\n      <div className=\"card-body\">\n        <h3>{title}</h3>\n        {children}\n      </div>\n    </div>\n  );\n};"
+    },
+    {
+      "id": 8,
+      "name": "Card with Actions",
+      "description": "A card with action buttons in the footer",
+      "language": "React/JSX",
+      "preview": "card-actions",
+      "sourceCode": "const ActionCard = ({ title, children, actions }) => {\n  return (\n    <div className=\"card\">\n      <div className=\"card-body\">\n        <h3>{title}</h3>\n        {children}\n      </div>\n      <div className=\"card-footer\">\n        {actions.map((action, index) => (\n          <button key={index} onClick={action.onClick}>\n            {action.label}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n};"
+    }
+  ],
+  "Progress Bar": [
+    {
+      "id": 9,
+      "name": "Linear Progress",
+      "description": "A horizontal progress bar component",
+      "language": "React/JSX",
+      "preview": "progress-linear",
+      "sourceCode": "const ProgressBar = ({ value, max = 100 }) => {\n  return (\n    <div className=\"progress-bar\">\n      <div \n        className=\"progress-fill\" \n        style={{ width: `${(value / max) * 100}%` }}\n      />\n    </div>\n  );\n};"
+    },
+    {
+      "id": 10,
+      "name": "Circular Progress",
+      "description": "A circular progress indicator",
+      "language": "React/JSX",
+      "preview": "progress-circular",
+      "sourceCode": "const CircularProgress = ({ value, max = 100 }) => {\n  const percentage = (value / max) * 100;\n  return (\n    <div className=\"circular-progress\">\n      <svg viewBox=\"0 0 100 100\">\n        <circle className=\"progress-circle\" cx=\"50\" cy=\"50\" r=\"45\" />\n        <circle \n          className=\"progress-fill\" \n          cx=\"50\" cy=\"50\" r=\"45\"\n          strokeDasharray={`${percentage * 2.827} 282.7`}\n        />\n      </svg>\n      <span>{Math.round(percentage)}%</span>\n    </div>\n  );\n};"
+    },
+    {
+      "id": 11,
+      "name": "Progress with Label",
+      "description": "Progress bar with percentage label",
+      "language": "React/JSX",
+      "preview": "progress-label",
+      "sourceCode": "const LabeledProgress = ({ value, max = 100, label }) => {\n  const percentage = (value / max) * 100;\n  return (\n    <div className=\"progress-container\">\n      <div className=\"progress-header\">\n        <span>{label}</span>\n        <span>{Math.round(percentage)}%</span>\n      </div>\n      <div className=\"progress-bar\">\n        <div className=\"progress-fill\" style={{ width: `${percentage}%` }} />\n      </div>\n    </div>\n  );\n};"
+    }
+  ],
+  "Switch": [
+    {
+      "id": 12,
+      "name": "Toggle Switch",
+      "description": "A simple on/off toggle switch",
+      "language": "React/JSX",
+      "preview": "switch",
+      "sourceCode": "const Switch = ({ checked, onChange }) => {\n  return (\n    <label className=\"switch\">\n      <input \n        type=\"checkbox\" \n        checked={checked} \n        onChange={onChange}\n      />\n      <span className=\"slider\"></span>\n    </label>\n  );\n};"
+    },
+    {
+      "id": 13,
+      "name": "Switch with Label",
+      "description": "A toggle switch with descriptive label",
+      "language": "React/JSX",
+      "preview": "switch-label",
+      "sourceCode": "const LabeledSwitch = ({ label, checked, onChange }) => {\n  return (\n    <div className=\"switch-group\">\n      <label>{label}</label>\n      <label className=\"switch\">\n        <input \n          type=\"checkbox\" \n          checked={checked} \n          onChange={onChange}\n        />\n        <span className=\"slider\"></span>\n      </label>\n    </div>\n  );\n};"
+    }
+  ],
+  "Search Bar": [
+    {
+      "id": 14,
+      "name": "Basic Search",
+      "description": "A simple search input with icon",
+      "language": "React/JSX",
+      "preview": "search",
+      "sourceCode": "const SearchBar = ({ value, onChange, placeholder }) => {\n  return (\n    <div className=\"search-bar\">\n      <span className=\"search-icon\">Search</span>\n      <input \n        type=\"text\"\n        value={value}\n        onChange={onChange}\n        placeholder={placeholder || 'Search...'}\n      />\n    </div>\n  );\n};"
+    },
+    {
+      "id": 15,
+      "name": "Search with Filters",
+      "description": "A search bar with filter dropdown",
+      "language": "React/JSX",
+      "preview": "search-filter",
+      "sourceCode": "const FilteredSearch = ({ value, onChange, filters, onFilterChange }) => {\n  return (\n    <div className=\"search-bar-filtered\">\n      <div className=\"search-input-wrapper\">\n        <span className=\"search-icon\">Search</span>\n        <input \n          type=\"text\"\n          value={value}\n          onChange={onChange}\n          placeholder=\"Search...\"\n        />\n      </div>\n      <select className=\"filter-select\" onChange={onFilterChange}>\n        {filters.map(filter => (\n          <option key={filter} value={filter}>{filter}</option>\n        ))}\n      </select>\n    </div>\n  );\n};"
+    }
+  ],
+  "Nav Bar": [
+    {
+      "id": 16,
+      "name": "Horizontal Nav",
+      "description": "A horizontal navigation bar",
+      "language": "React/JSX",
+      "preview": "nav-horizontal",
+      "sourceCode": "const NavBar = ({ items }) => {\n  return (\n    <nav className=\"nav-bar horizontal\">\n      {items.map(item => (\n        <a key={item.id} href={item.href} className=\"nav-item\">\n          {item.label}\n        </a>\n      ))}\n    </nav>\n  );\n};"
+    },
+    {
+      "id": 17,
+      "name": "Vertical Nav",
+      "description": "A vertical sidebar navigation",
+      "language": "React/JSX",
+      "preview": "nav-vertical",
+      "sourceCode": "const SidebarNav = ({ items }) => {\n  return (\n    <nav className=\"nav-bar vertical\">\n      {items.map(item => (\n        <a key={item.id} href={item.href} className=\"nav-item\">\n          {item.icon && <span className=\"nav-icon\">{item.icon}</span>}\n          {item.label}\n        </a>\n      ))}\n    </nav>\n  );\n};"
+    }
+  ],
+  "Input": [
+    {
+      "id": 18,
+      "name": "Text Input",
+      "description": "A basic text input field with label",
+      "language": "React/JSX",
+      "preview": "input-text",
+      "sourceCode": "const TextInput = ({ label, value, onChange, placeholder }) => {\n  return (\n    <div className=\"input-group\">\n      <label>{label}</label>\n      <input \n        type=\"text\"\n        value={value}\n        onChange={onChange}\n        placeholder={placeholder}\n      />\n    </div>\n  );\n};"
+    },
+    {
+      "id": 19,
+      "name": "Textarea",
+      "description": "A multi-line text input component",
+      "language": "React/JSX",
+      "preview": "input-textarea",
+      "sourceCode": "const Textarea = ({ label, value, onChange, rows = 4 }) => {\n  return (\n    <div className=\"input-group\">\n      <label>{label}</label>\n      <textarea \n        value={value}\n        onChange={onChange}\n        rows={rows}\n      />\n    </div>\n  );\n};"
+    },
+    {
+      "id": 20,
+      "name": "Select Dropdown",
+      "description": "A dropdown select component",
+      "language": "React/JSX",
+      "preview": "input-select",
+      "sourceCode": "const Select = ({ label, options, value, onChange }) => {\n  return (\n    <div className=\"input-group\">\n      <label>{label}</label>\n      <select value={value} onChange={onChange}>\n        {options.map(option => (\n          <option key={option.value} value={option.value}>\n            {option.label}\n          </option>\n        ))}\n      </select>\n    </div>\n  );\n};"
+    }
+  ],
+  "Modal": [
+    {
+      "id": 21,
+      "name": "Basic Modal",
+      "description": "A simple modal dialog component",
+      "language": "React/JSX",
+      "preview": "modal",
+      "sourceCode": "const Modal = ({ isOpen, onClose, title, children }) => {\n  if (!isOpen) return null;\n  return (\n    <div className=\"modal-overlay\" onClick={onClose}>\n      <div className=\"modal-content\" onClick={(e) => e.stopPropagation()}>\n        <div className=\"modal-header\">\n          <h2>{title}</h2>\n          <button onClick={onClose}>Close</button>\n        </div>\n        <div className=\"modal-body\">\n          {children}\n        </div>\n      </div>\n    </div>\n  );\n};"
+    },
+    {
+      "id": 22,
+      "name": "Confirm Modal",
+      "description": "A confirmation dialog modal",
+      "language": "React/JSX",
+      "preview": "modal-confirm",
+      "sourceCode": "const ConfirmModal = ({ isOpen, onClose, onConfirm, message }) => {\n  if (!isOpen) return null;\n  return (\n    <div className=\"modal-overlay\" onClick={onClose}>\n      <div className=\"modal-content\" onClick={(e) => e.stopPropagation()}>\n        <div className=\"modal-body\">\n          <p>{message}</p>\n        </div>\n        <div className=\"modal-footer\">\n          <button onClick={onClose}>Cancel</button>\n          <button onClick={onConfirm}>Confirm</button>\n        </div>\n      </div>\n    </div>\n  );\n};"
+    }
+  ],
+  "Dropdown": [
+    {
+      "id": 23,
+      "name": "Basic Dropdown",
+      "description": "A simple dropdown menu component",
+      "language": "React/JSX",
+      "preview": "dropdown",
+      "sourceCode": "const Dropdown = ({ options, onSelect }) => {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <div className=\"dropdown\">\n      <button onClick={() => setIsOpen(!isOpen)}>Select</button>\n      {isOpen && (\n        <div className=\"dropdown-menu\">\n          {options.map(option => (\n            <div key={option.value} onClick={() => {\n              onSelect(option);\n              setIsOpen(false);\n            }}>\n              {option.label}\n            </div>\n          ))}\n        </div>\n      )}\n    </div>\n  );\n};"
+    },
+    {
+      "id": 24,
+      "name": "Dropdown with Search",
+      "description": "A searchable dropdown component",
+      "language": "React/JSX",
+      "preview": "dropdown-search",
+      "sourceCode": "const SearchableDropdown = ({ options, onSelect }) => {\n  const [isOpen, setIsOpen] = useState(false);\n  const [search, setSearch] = useState('');\n  const filtered = options.filter(opt => \n    opt.label.toLowerCase().includes(search.toLowerCase())\n  );\n  return (\n    <div className=\"dropdown\">\n      <input \n        value={search}\n        onChange={(e) => setSearch(e.target.value)}\n        onFocus={() => setIsOpen(true)}\n        placeholder=\"Search...\"\n      />\n      {isOpen && (\n        <div className=\"dropdown-menu\">\n          {filtered.map(option => (\n            <div key={option.value} onClick={() => onSelect(option)}>\n              {option.label}\n            </div>\n          ))}\n        </div>\n      )}\n    </div>\n  );\n};"
+    }
+  ],
+  "Badge": [
+    {
+      "id": 25,
+      "name": "Basic Badge",
+      "description": "A simple badge component for labels",
+      "language": "React/JSX",
+      "preview": "badge",
+      "sourceCode": "const Badge = ({ children, variant = 'default' }) => {\n  return (\n    <span className={`badge badge-${variant}`}>\n      {children}\n    </span>\n  );\n};"
+    },
+    {
+      "id": 26,
+      "name": "Badge with Count",
+      "description": "A badge showing a count or number",
+      "language": "React/JSX",
+      "preview": "badge-count",
+      "sourceCode": "const CountBadge = ({ count, max = 99 }) => {\n  const displayCount = count > max ? `${max}+` : count;\n  return (\n    <span className=\"badge badge-count\">\n      {displayCount}\n    </span>\n  );\n};"
+    }
+  ],
+  "Alert": [
+    {
+      "id": 27,
+      "name": "Success Alert",
+      "description": "An alert component for success messages",
+      "language": "React/JSX",
+      "preview": "alert-success",
+      "sourceCode": "const SuccessAlert = ({ message, onClose }) => {\n  return (\n    <div className=\"alert alert-success\">\n      <span>{message}</span>\n      {onClose && <button onClick={onClose}>Close</button>}\n    </div>\n  );\n};"
+    },
+    {
+      "id": 28,
+      "name": "Error Alert",
+      "description": "An alert component for error messages",
+      "language": "React/JSX",
+      "preview": "alert-error",
+      "sourceCode": "const ErrorAlert = ({ message, onClose }) => {\n  return (\n    <div className=\"alert alert-error\">\n      <span>{message}</span>\n      {onClose && <button onClick={onClose}>Close</button>}\n    </div>\n  );\n};"
+    },
+    {
+      "id": 29,
+      "name": "Warning Alert",
+      "description": "An alert component for warning messages",
+      "language": "React/JSX",
+      "preview": "alert-warning",
+      "sourceCode": "const WarningAlert = ({ message, onClose }) => {\n  return (\n    <div className=\"alert alert-warning\">\n      <span>{message}</span>\n      {onClose && <button onClick={onClose}>Close</button>}\n    </div>\n  );\n};"
+    }
+  ],
+  "Tabs": [
+    {
+      "id": 30,
+      "name": "Basic Tabs",
+      "description": "A tab navigation component",
+      "language": "React/JSX",
+      "preview": "tabs",
+      "sourceCode": "const Tabs = ({ tabs, activeTab, onTabChange }) => {\n  return (\n    <div className=\"tabs\">\n      {tabs.map(tab => (\n        <button \n          key={tab.id}\n          className={`tab ${activeTab === tab.id ? 'active' : ''}`}\n          onClick={() => onTabChange(tab.id)}\n        >\n          {tab.label}\n        </button>\n      ))}\n    </div>\n  );\n};"
+    },
+    {
+      "id": 31,
+      "name": "Tabs with Content",
+      "description": "Tabs component with associated content panels",
+      "language": "React/JSX",
+      "preview": "tabs-content",
+      "sourceCode": "const TabContainer = ({ tabs }) => {\n  const [activeTab, setActiveTab] = useState(tabs[0]?.id);\n  const activeContent = tabs.find(t => t.id === activeTab)?.content;\n  return (\n    <div className=\"tab-container\">\n      <div className=\"tabs\">\n        {tabs.map(tab => (\n          <button \n            key={tab.id}\n            className={`tab ${activeTab === tab.id ? 'active' : ''}`}\n            onClick={() => setActiveTab(tab.id)}\n          >\n            {tab.label}\n          </button>\n        ))}\n      </div>\n      <div className=\"tab-content\">\n        {activeContent}\n      </div>\n    </div>\n  );\n};"
+    }
+  ],
+  "Tooltip": [
+    {
+      "id": 32,
+      "name": "Basic Tooltip",
+      "description": "A simple tooltip component",
+      "language": "React/JSX",
+      "preview": "tooltip",
+      "sourceCode": "const Tooltip = ({ children, text }) => {\n  const [show, setShow] = useState(false);\n  return (\n    <div \n      className=\"tooltip-wrapper\"\n      onMouseEnter={() => setShow(true)}\n      onMouseLeave={() => setShow(false)}\n    >\n      {children}\n      {show && <div className=\"tooltip\">{text}</div>}\n    </div>\n  );\n};"
+    }
+  ],
+  "Spinner": [
+    {
+      "id": 33,
+      "name": "Loading Spinner",
+      "description": "A circular loading spinner",
+      "language": "React/JSX",
+      "preview": "spinner",
+      "sourceCode": "const Spinner = ({ size = 'medium' }) => {\n  return (\n    <div className={`spinner spinner-${size}`}>\n      <div className=\"spinner-circle\"></div>\n    </div>\n  );\n};"
+    },
+    {
+      "id": 34,
+      "name": "Dots Loader",
+      "description": "A three-dot loading animation",
+      "language": "React/JSX",
+      "preview": "spinner-dots",
+      "sourceCode": "const DotsLoader = () => {\n  return (\n    <div className=\"dots-loader\">\n      <span></span>\n      <span></span>\n      <span></span>\n    </div>\n  );\n};"
+    }
+  ],
+  "Accordion": [
+    {
+      "id": 35,
+      "name": "Basic Accordion",
+      "description": "A collapsible accordion component",
+      "language": "React/JSX",
+      "preview": "accordion",
+      "sourceCode": "const Accordion = ({ items }) => {\n  const [openIndex, setOpenIndex] = useState(null);\n  return (\n    <div className=\"accordion\">\n      {items.map((item, index) => (\n        <div key={index} className=\"accordion-item\">\n          <button \n            className=\"accordion-header\"\n            onClick={() => setOpenIndex(openIndex === index ? null : index)}\n          >\n            {item.title}\n          </button>\n          {openIndex === index && (\n            <div className=\"accordion-content\">\n              {item.content}\n            </div>\n          )}\n        </div>\n      ))}\n    </div>\n  );\n};"
+    }
+  ],
+  "Pagination": [
+    {
+      "id": 36,
+      "name": "Basic Pagination",
+      "description": "A pagination component for navigating pages",
+      "language": "React/JSX",
+      "preview": "pagination",
+      "sourceCode": "const Pagination = ({ currentPage, totalPages, onPageChange }) => {\n  return (\n    <div className=\"pagination\">\n      <button \n        disabled={currentPage === 1}\n        onClick={() => onPageChange(currentPage - 1)}\n      >\n        Previous\n      </button>\n      <span>{currentPage} / {totalPages}</span>\n      <button \n        disabled={currentPage === totalPages}\n        onClick={() => onPageChange(currentPage + 1)}\n      >\n        Next\n      </button>\n    </div>\n  );\n};"
+    }
+  ],
+  "Icon Library": [
+    {
+      "id": 37,
+      "name": "Icon Set",
+      "description": "A collection of reusable icon components",
+      "language": "React/JSX",
+      "preview": "icon-library",
+      "sourceCode": "const Icon = ({ name, size = 24, color = 'currentColor' }) => {\n  const icons = {\n    home: 'H',\n    search: 'S',\n    heart: 'H',\n    star: '*'\n  };\n  return (\n    <span style={{ fontSize: size, color }}>\n      {icons[name] || 'I'}\n    </span>\n  );\n};"
+    },
+    {
+      "id": 38,
+      "name": "SVG Icon Component",
+      "description": "Scalable SVG icon component with customizable colors",
+      "language": "React/JSX",
+      "preview": "icon-svg",
+      "sourceCode": "const SVGIcon = ({ name, size = 24, color = '#463f3aff' }) => {\n  return (\n    <svg width={size} height={size} viewBox=\"0 0 24 24\" fill={color}>\n      <path d=\"M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z\"/>\n    </svg>\n  );\n};"
+    }
+  ],
+  "Animated UI": [
+    {
+      "id": 39,
+      "name": "Fade In Animation",
+      "description": "Smooth fade-in animation effect",
+      "language": "React/JSX",
+      "preview": "animation-fade",
+      "sourceCode": "const FadeIn = ({ children, delay = 0 }) => {\n  return (\n    <div \n      className=\"fade-in\"\n      style={{ animationDelay: `${delay}ms` }}\n    >\n      {children}\n    </div>\n  );\n};\n\n// CSS:\n// .fade-in {\n//   animation: fadeIn 0.5s ease-in;\n// }\n// @keyframes fadeIn {\n//   from { opacity: 0; }\n//   to { opacity: 1; }\n// }"
+    },
+    {
+      "id": 40,
+      "name": "Slide In Animation",
+      "description": "Slide-in animation from different directions",
+      "language": "React/JSX",
+      "preview": "animation-slide",
+      "sourceCode": "const SlideIn = ({ children, direction = 'left' }) => {\n  return (\n    <div className={`slide-in slide-${direction}`}>\n      {children}\n    </div>\n  );\n};\n\n// CSS:\n// .slide-in {\n//   animation: slideIn 0.5s ease-out;\n// }\n// @keyframes slideIn {\n//   from { transform: translateX(-100%); }\n//   to { transform: translateX(0); }\n// }"
+    },
+    {
+      "id": 41,
+      "name": "Bounce Animation",
+      "description": "Bouncy animation effect for attention-grabbing elements",
+      "language": "React/JSX",
+      "preview": "animation-bounce",
+      "sourceCode": "const Bounce = ({ children }) => {\n  return (\n    <div className=\"bounce-animation\">\n      {children}\n    </div>\n  );\n};\n\n// CSS:\n// .bounce-animation {\n//   animation: bounce 1s infinite;\n// }\n// @keyframes bounce {\n//   0%, 100% { transform: translateY(0); }\n//   50% { transform: translateY(-20px); }\n// }"
+    },
+    {
+      "id": 42,
+      "name": "Pulse Animation",
+      "description": "Pulsing animation for interactive elements",
+      "language": "React/JSX",
+      "preview": "animation-pulse",
+      "sourceCode": "const Pulse = ({ children }) => {\n  return (\n    <div className=\"pulse-animation\">\n      {children}\n    </div>\n  );\n};\n\n// CSS:\n// .pulse-animation {\n//   animation: pulse 2s infinite;\n// }\n// @keyframes pulse {\n//   0%, 100% { transform: scale(1); }\n//   50% { transform: scale(1.1); }\n// }"
+    }
+  ],
+  "Navigation": [
+    {
+      "id": 43,
+      "name": "Hamburger Menu",
+      "description": "Animated hamburger menu icon that transforms to X",
+      "language": "React/JSX",
+      "preview": "hamburger",
+      "sourceCode": "const HamburgerMenu = ({ isOpen, onClick }) => {\n  return (\n    <button className=\"hamburger\" onClick={onClick}>\n      <span className={isOpen ? 'open' : ''}></span>\n      <span className={isOpen ? 'open' : ''}></span>\n      <span className={isOpen ? 'open' : ''}></span>\n    </button>\n  );\n};"
+    },
+    {
+      "id": 44,
+      "name": "Back to Top",
+      "description": "Scroll-to-top button that appears when scrolling down",
+      "language": "React/JSX",
+      "preview": "back-to-top",
+      "sourceCode": "const BackToTop = () => {\n  const [visible, setVisible] = useState(false);\n  useEffect(() => {\n    const toggleVisibility = () => {\n      setVisible(window.pageYOffset > 300);\n    };\n    window.addEventListener('scroll', toggleVisibility);\n    return () => window.removeEventListener('scroll', toggleVisibility);\n  }, []);\n  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });\n  return visible && (\n    <button className=\"back-to-top\" onClick={scrollToTop}>\n      ↑\n    </button>\n  );\n};"
+    },
+    {
+      "id": 45,
+      "name": "Previous/Next Buttons",
+      "description": "Navigation buttons for moving between items",
+      "language": "React/JSX",
+      "preview": "prev-next",
+      "sourceCode": "const PrevNextButtons = ({ onPrev, onNext, hasPrev, hasNext }) => {\n  return (\n    <div className=\"prev-next-nav\">\n      <button onClick={onPrev} disabled={!hasPrev}>← Previous</button>\n      <button onClick={onNext} disabled={!hasNext}>Next →</button>\n    </div>\n  );\n};"
+    }
+  ],
+  "Media Widgets": [
+    {
+      "id": 46,
+      "name": "Audio Player",
+      "description": "Custom audio player widget with controls",
+      "preview": "audio-player",
+      "languages": {
+        "React/JSX": "const AudioPlayer = ({ audioUrl, apiEndpoint }) => {\n  const [playing, setPlaying] = useState(false);\n  const [audioSrc, setAudioSrc] = useState(null);\n  const audioRef = useRef(null);\n  \n  useEffect(() => {\n    if (apiEndpoint) {\n      // Fetch audio from API\n      fetch(apiEndpoint)\n        .then(res => res.json())\n        .then(data => setAudioSrc(data.audioUrl));\n    } else if (audioUrl) {\n      setAudioSrc(audioUrl);\n    }\n  }, [audioUrl, apiEndpoint]);\n  \n  const togglePlay = () => {\n    if (playing) audioRef.current.pause();\n    else audioRef.current.play();\n    setPlaying(!playing);\n  };\n  \n  return (\n    <div className=\"audio-player\">\n      {audioSrc && <audio ref={audioRef} src={audioSrc} />}\n      <button className=\"play-button round\" onClick={togglePlay}>\n        {playing ? 'Pause' : 'Play'}\n      </button>\n      <input type=\"range\" min=\"0\" max=\"100\" />\n    </div>\n  );\n};",
+        "TypeScript": "interface AudioPlayerProps {\n  audioUrl?: string;\n  apiEndpoint?: string;\n}\n\nconst AudioPlayer: React.FC<AudioPlayerProps> = ({ audioUrl, apiEndpoint }) => {\n  const [playing, setPlaying] = useState<boolean>(false);\n  const [audioSrc, setAudioSrc] = useState<string | null>(null);\n  const audioRef = useRef<HTMLAudioElement>(null);\n  \n  useEffect(() => {\n    if (apiEndpoint) {\n      // Fetch audio from API\n      fetch(apiEndpoint)\n        .then(res => res.json())\n        .then(data => setAudioSrc(data.audioUrl));\n    } else if (audioUrl) {\n      setAudioSrc(audioUrl);\n    }\n  }, [audioUrl, apiEndpoint]);\n  \n  const togglePlay = () => {\n    if (audioRef.current) {\n      if (playing) audioRef.current.pause();\n      else audioRef.current.play();\n      setPlaying(!playing);\n    }\n  };\n  \n  return (\n    <div className=\"audio-player\">\n      {audioSrc && <audio ref={audioRef} src={audioSrc} />}\n      <button className=\"play-button round\" onClick={togglePlay}>\n        {playing ? 'Pause' : 'Play'}\n      </button>\n      <input type=\"range\" min=\"0\" max=\"100\" />\n    </div>\n  );\n};"
+      }
+    },
+    {
+      "id": 47,
+      "name": "Video Player",
+      "description": "Custom video player widget with playback controls",
+      "preview": "video-player",
+      "languages": {
+        "React/JSX": "const VideoPlayer = ({ videoUrl, poster, apiEndpoint }) => {\n  const [playing, setPlaying] = useState(false);\n  const [videoSrc, setVideoSrc] = useState(null);\n  const videoRef = useRef(null);\n  \n  useEffect(() => {\n    if (apiEndpoint) {\n      // Fetch video from API\n      fetch(apiEndpoint)\n        .then(res => res.json())\n        .then(data => setVideoSrc(data.videoUrl));\n    } else if (videoUrl) {\n      setVideoSrc(videoUrl);\n    }\n  }, [videoUrl, apiEndpoint]);\n  \n  const togglePlay = () => {\n    if (playing) videoRef.current.pause();\n    else videoRef.current.play();\n    setPlaying(!playing);\n  };\n  \n  return (\n    <div className=\"video-player\">\n      {videoSrc && <video ref={videoRef} src={videoSrc} poster={poster} />}\n      <div className=\"controls\">\n        <button className=\"play-button round\" onClick={togglePlay}>\n          {playing ? 'Pause' : 'Play'}\n        </button>\n        <input type=\"range\" min=\"0\" max=\"100\" />\n      </div>\n    </div>\n  );\n};",
+        "TypeScript": "interface VideoPlayerProps {\n  videoUrl?: string;\n  poster?: string;\n  apiEndpoint?: string;\n}\n\nconst VideoPlayer: React.FC<VideoPlayerProps> = ({ videoUrl, poster, apiEndpoint }) => {\n  const [playing, setPlaying] = useState<boolean>(false);\n  const [videoSrc, setVideoSrc] = useState<string | null>(null);\n  const videoRef = useRef<HTMLVideoElement>(null);\n  \n  useEffect(() => {\n    if (apiEndpoint) {\n      // Fetch video from API\n      fetch(apiEndpoint)\n        .then(res => res.json())\n        .then(data => setVideoSrc(data.videoUrl));\n    } else if (videoUrl) {\n      setVideoSrc(videoUrl);\n    }\n  }, [videoUrl, apiEndpoint]);\n  \n  const togglePlay = () => {\n    if (videoRef.current) {\n      if (playing) videoRef.current.pause();\n      else videoRef.current.play();\n      setPlaying(!playing);\n    }\n  };\n  \n  return (\n    <div className=\"video-player\">\n      {videoSrc && <video ref={videoRef} src={videoSrc} poster={poster} />}\n      <div className=\"controls\">\n        <button className=\"play-button round\" onClick={togglePlay}>\n          {playing ? 'Pause' : 'Play'}\n        </button>\n        <input type=\"range\" min=\"0\" max=\"100\" />\n      </div>\n    </div>\n  );\n};"
+      }
+    },
+    {
+      "id": 48,
+      "name": "MP3 Player",
+      "description": "Dedicated MP3 audio player with playlist support",
+      "preview": "mp3-player",
+      "languages": {
+        "React/JSX": "const MP3Player = ({ tracks, apiEndpoint }) => {\n  const [playlist, setPlaylist] = useState(tracks || []);\n  const [currentTrack, setCurrentTrack] = useState(0);\n  const [playing, setPlaying] = useState(false);\n  const audioRef = useRef(null);\n  \n  useEffect(() => {\n    if (apiEndpoint) {\n      // Fetch playlist from API\n      fetch(apiEndpoint)\n        .then(res => res.json())\n        .then(data => setPlaylist(data.tracks || []));\n    }\n  }, [apiEndpoint]);\n  \n  return (\n    <div className=\"mp3-player\">\n      <div className=\"track-info\">\n        <h4>{playlist[currentTrack]?.title || 'No track'}</h4>\n        <p>{playlist[currentTrack]?.artist || ''}</p>\n      </div>\n      <audio ref={audioRef} src={playlist[currentTrack]?.url} />\n      <div className=\"controls\">\n        <button onClick={() => setCurrentTrack(prev => prev - 1)}>Prev</button>\n        <button className=\"play-button round\" onClick={() => setPlaying(!playing)}>\n          {playing ? 'Pause' : 'Play'}\n        </button>\n        <button onClick={() => setCurrentTrack(prev => prev + 1)}>Next</button>\n      </div>\n    </div>\n  );\n};",
+        "TypeScript": "interface Track {\n  title: string;\n  artist: string;\n  url: string;\n}\n\ninterface MP3PlayerProps {\n  tracks?: Track[];\n  apiEndpoint?: string;\n}\n\nconst MP3Player: React.FC<MP3PlayerProps> = ({ tracks, apiEndpoint }) => {\n  const [playlist, setPlaylist] = useState<Track[]>(tracks || []);\n  const [currentTrack, setCurrentTrack] = useState<number>(0);\n  const [playing, setPlaying] = useState<boolean>(false);\n  const audioRef = useRef<HTMLAudioElement>(null);\n  \n  useEffect(() => {\n    if (apiEndpoint) {\n      // Fetch playlist from API\n      fetch(apiEndpoint)\n        .then(res => res.json())\n        .then(data => setPlaylist(data.tracks || []));\n    }\n  }, [apiEndpoint]);\n  \n  return (\n    <div className=\"mp3-player\">\n      <div className=\"track-info\">\n        <h4>{playlist[currentTrack]?.title || 'No track'}</h4>\n        <p>{playlist[currentTrack]?.artist || ''}</p>\n      </div>\n      <audio ref={audioRef} src={playlist[currentTrack]?.url} />\n      <div className=\"controls\">\n        <button onClick={() => setCurrentTrack(prev => prev - 1)}>Prev</button>\n        <button className=\"play-button round\" onClick={() => setPlaying(!playing)}>\n          {playing ? 'Pause' : 'Play'}\n        </button>\n        <button onClick={() => setCurrentTrack(prev => prev + 1)}>Next</button>\n      </div>\n    </div>\n  );\n};"
+      }
+    },
+    {
+      "id": 49,
+      "name": "Image Gallery",
+      "description": "Image library with lightbox and thumbnail grid",
+      "language": "React/JSX",
+      "preview": "image-gallery",
+      "sourceCode": "const ImageGallery = ({ images }) => {\n  const [selected, setSelected] = useState(null);\n  return (\n    <div className=\"image-gallery\">\n      <div className=\"thumbnails\">\n        {images.map((img, i) => (\n          <img key={i} src={img.thumb} onClick={() => setSelected(img.full)} />\n        ))}\n      </div>\n      {selected && (\n        <div className=\"lightbox\" onClick={() => setSelected(null)}>\n          <img src={selected} />\n        </div>\n      )}\n    </div>\n  );\n};"
+    }
+  ],
+  "Widgets": [
+    {
+      "id": 50,
+      "name": "Calendar Widget",
+      "description": "Interactive calendar component for date selection",
+      "preview": "calendar",
+      "languages": {
+        "React/JSX": "const Calendar = ({ selectedDate, onDateSelect, apiEndpoint }) => {\n  const [currentMonth, setCurrentMonth] = useState(new Date());\n  const [events, setEvents] = useState([]);\n  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n  \n  useEffect(() => {\n    if (apiEndpoint) {\n      // Fetch calendar events from API\n      fetch(apiEndpoint)\n        .then(res => res.json())\n        .then(data => setEvents(data.events || []));\n    }\n  }, [apiEndpoint, currentMonth]);\n  \n  return (\n    <div className=\"calendar\">\n      <div className=\"calendar-header\">\n        <button onClick={() => setCurrentMonth(prev => new Date(prev.getFullYear(), prev.getMonth() - 1))}>←</button>\n        <span>{currentMonth.toLocaleString('default', { month: 'long', year: 'numeric' })}</span>\n        <button onClick={() => setCurrentMonth(prev => new Date(prev.getFullYear(), prev.getMonth() + 1))}>→</button>\n      </div>\n      <div className=\"calendar-grid\">\n        {days.map(day => <div key={day} className=\"day-name\">{day}</div>)}\n        {/* Calendar days here */}\n      </div>\n    </div>\n  );\n};",
+        "TypeScript": "interface CalendarEvent {\n  date: Date;\n  title: string;\n  description?: string;\n}\n\ninterface CalendarProps {\n  selectedDate?: Date;\n  onDateSelect?: (date: Date) => void;\n  apiEndpoint?: string;\n}\n\nconst Calendar: React.FC<CalendarProps> = ({ selectedDate, onDateSelect, apiEndpoint }) => {\n  const [currentMonth, setCurrentMonth] = useState<Date>(new Date());\n  const [events, setEvents] = useState<CalendarEvent[]>([]);\n  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n  \n  useEffect(() => {\n    if (apiEndpoint) {\n      // Fetch calendar events from API\n      fetch(apiEndpoint)\n        .then(res => res.json())\n        .then(data => setEvents(data.events || []));\n    }\n  }, [apiEndpoint, currentMonth]);\n  \n  return (\n    <div className=\"calendar\">\n      <div className=\"calendar-header\">\n        <button onClick={() => setCurrentMonth(prev => new Date(prev.getFullYear(), prev.getMonth() - 1))}>←</button>\n        <span>{currentMonth.toLocaleString('default', { month: 'long', year: 'numeric' })}</span>\n        <button onClick={() => setCurrentMonth(prev => new Date(prev.getFullYear(), prev.getMonth() + 1))}>→</button>\n      </div>\n      <div className=\"calendar-grid\">\n        {days.map(day => <div key={day} className=\"day-name\">{day}</div>)}\n        {/* Calendar days here */}\n      </div>\n    </div>\n  );\n};"
+      }
+    },
+    {
+      "id": 51,
+      "name": "Weather Widget",
+      "description": "Weather display widget with temperature and conditions",
+      "preview": "weather",
+      "languages": {
+        "React/JSX": "const WeatherWidget = ({ location, apiKey, apiEndpoint }) => {\n  const [weather, setWeather] = useState(null);\n  \n  useEffect(() => {\n    if (apiEndpoint && apiKey) {\n      // Fetch weather from API\n      fetch(`${apiEndpoint}?q=${location}&appid=${apiKey}`)\n        .then(res => res.json())\n        .then(data => setWeather({\n          temperature: data.main.temp,\n          condition: data.weather[0].main,\n          icon: data.weather[0].icon\n        }));\n    }\n  }, [location, apiEndpoint, apiKey]);\n  \n  return (\n    <div className=\"weather-widget\">\n      <div className=\"weather-header\">\n        <h3>{location}</h3>\n      </div>\n      {weather && (\n        <div className=\"weather-body\">\n          <div className=\"temperature\">{weather.temperature}°C</div>\n          <div className=\"condition\">{weather.condition}</div>\n          <img src={`https://openweathermap.org/img/wn/${weather.icon}.png`} alt={weather.condition} />\n        </div>\n      )}\n    </div>\n  );\n};",
+        "TypeScript": "interface WeatherData {\n  temperature: number;\n  condition: string;\n  icon: string;\n}\n\ninterface WeatherWidgetProps {\n  location: string;\n  apiKey?: string;\n  apiEndpoint?: string;\n}\n\nconst WeatherWidget: React.FC<WeatherWidgetProps> = ({ location, apiKey, apiEndpoint }) => {\n  const [weather, setWeather] = useState<WeatherData | null>(null);\n  \n  useEffect(() => {\n    if (apiEndpoint && apiKey) {\n      // Fetch weather from API\n      fetch(`${apiEndpoint}?q=${location}&appid=${apiKey}`)\n        .then(res => res.json())\n        .then(data => setWeather({\n          temperature: data.main.temp,\n          condition: data.weather[0].main,\n          icon: data.weather[0].icon\n        }));\n    }\n  }, [location, apiEndpoint, apiKey]);\n  \n  return (\n    <div className=\"weather-widget\">\n      <div className=\"weather-header\">\n        <h3>{location}</h3>\n      </div>\n      {weather && (\n        <div className=\"weather-body\">\n          <div className=\"temperature\">{weather.temperature}°C</div>\n          <div className=\"condition\">{weather.condition}</div>\n          <img src={`https://openweathermap.org/img/wn/${weather.icon}.png`} alt={weather.condition} />\n        </div>\n      )}\n    </div>\n  );\n};"
+      }
+    }
+  ]
+}
